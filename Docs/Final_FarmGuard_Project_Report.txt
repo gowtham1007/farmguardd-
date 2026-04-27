@@ -1,0 +1,189 @@
+FARMGUARD – FARM-LEVEL ANTIMICROBIAL USAGE & MRL MONITORING SYSTEM
+
+A PROJECT REPORT
+
+________________________________________
+Submitted by
+BALA KRISHNAN R (720722014073)
+BALAJI S (720722014071)
+KAVIN KUMAR K (720722014805)
+KAVIN R (720722014806)
+________________________________________
+In partial fulfillment for the award of the degree 
+of
+BACHELOR OF ENGINEERING
+in
+COMPUTER SCIENCE AND ENGINEERING
+
+________________________________________
+HINDUSTHAN COLLEGE OF ENGINEERING AND TECHNOLOGY
+
+(An Autonomous Institution, Approved by AICTE, New Delhi, Affiliated to Anna University, Chennai)
+Accredited by NBA, Accredited with 'A++' Grade by NAAC
+Valley Campus, Pollachi Highway, Coimbatore - 641 032
+
+________________________________________
+APRIL 2026
+
+	Hindusthan College of Engineering and Technology
+      (An Autonomous Institution, Approved by AICTE, New Delhi, Affiliated to Anna University, Chennai)
+                                      Accredited by NBA, Accredited with 'A++' Grade by NAAC
+                                     Valley Campus, Pollachi Highway, Coimbatore – 641 032
+
+       
+
+BONAFIDE CERTIFICATE
+
+Certified that this project report titled "FarmGuard – Farm-Level Antimicrobial Usage & MRL Monitoring System" is the bonafide work of BALA KRISHNAN R (720722014073), BALAJI S (720722014071), KAVIN KUMAR K (720722014805), KAVIN R (720722014806) who carried out the project work under my supervision.
+
+
+
+SUPERVISOR
+Dreebanchakkrawarthi G, M.E., M.B.A., (PhD)  Assistant Professor, Information Technology
+Hindusthan College of Engineering and Technology
+	HEAD OF THE DEPARTMENT
+Dr. S. SHANKAR, M.E., Ph.D.,
+Professor and Head
+Computer Science and Engineering
+Hindusthan College of Engineering and Technology
+
+
+
+Submitted for the Autonomous Institution Project Viva-Voce conducted on __________
+
+
+
+INTERNAL EXAMINER                                         EXTERNAL EXAMINER
+
+DECLARATION
+
+We hereby declare that the project work entitled "FarmGuard – Farm-Level Antimicrobial Usage & MRL Monitoring System" submitted for the award of the degree of BACHELOR OF ENGINEERING IN COMPUTER SCIENCE AND ENGINEERING is a record of original work carried out by us under the guidance of Dreebanchakkrawarthi G, M.E., M.B.A., (phd) Assistant Professor, Department of Computer Science and Engineering, Hindusthan College of Engineering and Technology
+
+
+
+NAME
+
+1.	BALA KRISHNAN R
+2.	BALAJI S
+3.	KAVIN KUMAR K 
+4.	KAVIN R 	SIGNATURE
+
+
+
+
+
+
+
+
+	
+I certify that the declaration made by the above candidates are true.
+
+Project Guide,
+
+Dreebanchakkrawarthi G, M.E., M.B.A., (PhD)
+Assistant Professor, Information Technology
+Hindusthan College of Engineering and Technology, Coimbatore-32
+
+
+
+
+
+
+
+ACKNOWLEDGEMENT
+   
+            We take this opportunity to express our wholehearted thanks and our profound respect to all those who guided and inspired us in the completion of this project work.
+         
+           We extend our sincere thanks to the Founder and Chairman of Hindusthan Educational and Charitable Trust Shri. T. S. R. Khannaiyann and the Managing Trustee Smt. Sarasuwathi Khannaiyann and Executive Trustee & Secretary 
+Mrs. Priya Satish Prabhu for providing essential infrastructure.
+
+             We would like to reveal our profound thanks to our respected Principal,
+Dr. J. Jaya, M. Tech, Ph.D., who happens to be striving force in all endeavors.
+
+             We would like to express our gratitude to the Head of the Department 
+Dr. S. Shankar, M.E., Ph.D., for bringing out the project successfully and for strengthening the ray of hope
+          
+We would like to express our sincere thanks and deep sense of gratitude to our Guide Dreebanchakkrawarthi G, M.E., M.B.A., (PhD) Assistant Professor, Information Technology, for his valuable guidance, suggestions and constant encouragement which paved way for the successful completion of the project work.
+           
+We express our immense pleasure and thankfulness to our Class Advisor, 
+Mr. K. LAKSHMANAN, M.TECH., Assistant Professor, and all other Faculty members of the Department of Computer Science and Engineering, technical staff and friends who helped us with the successful completion of this project. We express our earnest gratitude to our family members who encouraged us and strengthened us in the perilous path, encountered during our task.
+
+CONTENTS
+
+Chapter
+Number	Contents	Page Number
+	
+LIST OF ABBREVIATIONS	ix
+		
+LIST OF TABLES	x
+	
+LIST OF FIGURES	xi
+	
+ABSTRACT	xii
+	
+1	INTRODUCTION	01	
+	    1.1 Background	01
+	 1.2 Motivation	02
+	 1.3 Objectives	03
+	    1.4 Scope	04
+	    1.5 Key Features	05
+	
+2	LITERATURE SURVEY	07
+	
+3	PROPOSED SYSTEM	11
+	
+4	SYSTEM MODULES	26
+	
+5	SYSTEM IMPLEMENTATION	30
+	
+6	RESULTS AND DISCUSSION	37
+	
+7	SYSTEM USER INTERFACE	44
+	
+8	CONCLUSION AND FUTURE WORK	54
+	
+9	REFERENCES	58
+
+	         LIST OF TABLES	
+
+TABLE NUMBER	
+            TABLE NAME	
+PAGE NUMBER
+3.1	Database Tables Description	07
+4.1	API Endpoints Overview	19
+4.2	Antibiotic Sample Data	31
+4.3	System Testing Results	32
+4.4	Performance Metrics	33
+
+LIST OF FIGURES
+
+FIGURE NUMBER	FIGURE NAME	PAGE NUMBER
+3.1	System Architecture	06
+3.2	Database Schema	08
+3.3	Workflow Diagram	09
+4.1	Farmer Management Interface	17
+4.2	Animal Registration Form	18
+4.3	Drug Usage Tracking Screen	20
+4.4	MRL Check Interface	21
+4.5	Dashboard Analytics	23
+4.6	API Response Structure	24
+4.7	Database Relationships	25
+4.8	System Navigation Flow	26
+4.9	Withdrawal Period Calculation	27
+4.10	MRL Violation Alert	28
+4.11	Responsive Design Layout	30
+
+LIST OF ABBREVIATIONS
+
+ABBREVIATION	EXPANSION
+AMR	Antimicrobial Resistance
+API	Application Programming Interface
+CRUD	Create, Read, Update, Delete
+CSS	Cascading Style Sheets
+MRL	Maximum Residue Limit
+REST	Representational State Transfer
+SQL	Structured Query Language
+UI	User Interface
+
+ABSTRACT
+                 This work presents a comprehensive farm-level antimicrobial usage and Maximum Residue Limit (MRL) monitoring system developed as a full-stack web application using modern web technologies including React.js, Node.js, Express.js, and MySQL database. The system addresses the critical global challenge of antimicrobial resistance (AMR) by providing livestock farms with robust tools to systematically track antibiotic usage, accurately calculate withdrawal periods, and continuously monitor residue levels in milk and meat products. The proposed system integrates a comprehensive relational database management system with an intuitive web-based interface to enable farmers to efficiently record drug administration details, automatically calculate safe dates for product sales based on regulatory withdrawal periods, and perform MRL compliance checks against established food safety standards. The system collects and processes extensive farm-level data including farmer profiles, animal records with species-specific information, antibiotic specifications with regulatory compliance data, and detailed drug usage history with dosage and administration records. Based on this comprehensive data, the system provides real-time safety status indicators using automated algorithms and generates instant alerts when MRL violations are detected, preventing unsafe products from entering the food supply chain. The system includes advanced features such as automated withdrawal period calculations, dynamic safety status monitoring, residue testing against MRL standards, comprehensive reporting dashboards with analytics, and traceability records for regulatory compliance. Antimicrobial resistance monitoring systems address one of the major challenges faced by the food safety industry, which is ensuring the safety of animal-derived products while preventing the development of drug-resistant pathogens that threaten human health. Several critical factors such as withdrawal periods, dosage accuracy, administration timing, and residue testing influence food safety outcomes, making monitoring systems inherently complex in nature. Web-based technologies help overcome this challenge by providing centralized data management, automated compliance checking, and real-time monitoring capabilities that reduce human error and improve accuracy. Food safety plays a crucial role in public health protection and consumer confidence in agricultural products. By providing an intelligent monitoring framework, this project helps farmers maintain strict compliance with food safety regulations and supports the global prevention of antimicrobial resistance in the agricultural sector.
